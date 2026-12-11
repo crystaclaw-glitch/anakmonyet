@@ -140,6 +140,7 @@ section{position:fixed;inset:0;display:none;padding:56px 18px 24px;flex-directio
 .keep{background:var(--wine);color:var(--cream);padding:26px 20px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 18px 40px #4a0b1f55;max-width:340px;width:100%;border:3px double var(--pink);position:relative;z-index:3}
 .keep b{font:2.1rem 'Abril Fatface';display:block}.keep .script{font-size:2.4rem;color:var(--pink)}
 .keep small{letter-spacing:.2em;font-size:.65rem;color:var(--silver);font-weight:700}
+.keep small,.keep .script{display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:3}
 #cv{position:fixed;inset:0;z-index:70;pointer-events:none}
 
@@ -220,7 +221,7 @@ section{position:fixed;inset:0;display:none;padding:56px 18px 24px;flex-directio
   <span class="script">♥</span>
   <h2>Okay, gua to the point aja. Lu nyebelin nya ada, ngangenin nya ada, berisiknya juga ada, tapi sehari ga ngobrol sama lu rasanya aneh. So... mau jadi pacar gua ga?</h2>
   <p>No promises of perfection. Yang pasti gua bakal tetep ngalah pas lu ngambek (ga janji), tetep nemenin lu debat soal hal ga penting, dan tetep jadi orang yang paling seneng liat lu ketawa.</p>
-  <div class="ans"><button class="btn yes">Yes, Obviously!</button><button class="btn yes">Sama aja, cuma beda tempat</button></div>
+  <div class="ans"><button class="btn yes" data-choice="yes1">Yes, Obviously!</button><button class="btn yes" data-choice="yes2">Sama aja, cuma beda tempat</button></div>
  </div>
 </section>
 
@@ -290,7 +291,7 @@ function petals(){if($('.petal'))return;for(let i=0;i<16;i++){const p=document.c
 /* yes */
 let sent=false;
 $$('.yes').forEach(b=>b.onclick=()=>{show(5);[0,300,700].forEach(t=>setTimeout(()=>confetti(),t));
- if(!sent){sent=true;fetch('/api/yes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:b.textContent})}).catch(()=>{})}});
+ if(!sent){sent=true;fetch('/api/yes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:b.dataset.choice,label:b.textContent.trim()})}).catch(()=>{})}});
 
 /* confetti + glitter */
 const cv=$('#cv'),cx=cv.getContext('2d');let P=[],run=false;
