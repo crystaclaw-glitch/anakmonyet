@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An Invitation for La Solasta</title>
+<meta name="theme-color" content="#5a0f24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;500;700&family=Pinyon+Script&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bur:#4a0b1f;--wine:#7a1a33;--pink:#e48fa6;--dust:#d9a1ae;--blush:#f8dfe3;--cream:#fbf1e6;--silver:#c5c8d0;--safe:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--bur);overflow:hidden;height:100svh;line-height:1.5}
+body.lock{overflow:hidden}
+h1,h2{font-family:'Abril Fatface',serif;font-weight:400;line-height:1.05}
+.script{font-family:'Pinyon Script',cursive}.hand{font-family:'Caveat',cursive}
+button{font:inherit;cursor:pointer;border:0}
+section{position:fixed;inset:0;display:none;padding:56px 18px 24px;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}section.on{display:flex;animation:scin .7s}@keyframes scin{from{opacity:0;transform:scale(1.04)}}#s2{padding-bottom:44px}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn{position:relative;z-index:3;padding:16px 28px;border-radius:99px;background:var(--wine);color:var(--cream);font-weight:700;font-size:1rem;letter-spacing:.02em;box-shadow:0 8px 24px #7a1a3355;transition:.3s}
+.btn:hover,.btn:focus-visible{background:var(--pink);color:var(--bur);box-shadow:0 0 0 4px #e48fa633,0 0 34px #e48fa6;transform:translateY(-2px)}
+.btn.alt{background:var(--cream);color:var(--wine);border:2px solid var(--wine)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.star{position:absolute;color:var(--silver);text-shadow:0 0 10px #fff;cursor:pointer;z-index:2;animation:tw 3s ease-in-out infinite;transition:transform .2s}
+.star:hover{transform:scale(1.4) rotate(20deg)}
+@keyframes tw{50%{opacity:.45;filter:blur(.5px)}}
+@keyframes fl{50%{transform:translateY(-12px) rotate(3deg)}}
+
+/* progress + ui */
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--pink),var(--wine));z-index:60;transition:width .3s}
+#ui{position:fixed;left:10px;right:10px;top:calc(10px + var(--safe));z-index:60;display:flex;gap:8px;align-items:center;pointer-events:none}#ui>*{pointer-events:auto}
+.chip{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--wine);border:2px solid var(--wine);font-size:1.2rem;box-shadow:0 4px 14px #0003;display:grid;place-items:center}
+#top{visibility:hidden}#top.on{visibility:visible}
+#toast{position:fixed;left:50%;top:calc(18px + var(--safe));transform:translate(-50%,-90px);background:var(--cream);color:var(--wine);padding:12px 20px;border-radius:99px;border:2px solid var(--pink);z-index:90;transition:.4s;font-family:'Caveat';font-size:1.3rem;max-width:90vw;box-shadow:0 8px 24px #0004}
+#toast.on{transform:translate(-50%,0)}
+#cur{position:fixed;width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid var(--pink);pointer-events:none;z-index:99;display:none;transition:transform .15s}
+.sp{position:fixed;pointer-events:none;z-index:98;color:var(--pink);animation:sp .8s forwards}
+@keyframes sp{to{transform:translateY(24px) scale(0);opacity:0}}
+@media(hover:hover){body{cursor:none}button,.star,.ph,.card{cursor:none}#cur{display:block}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 40%,#7a1a33,#2c0613);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;transition:opacity 1s,transform 1s}
+#intro.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+#intro h1{font-size:clamp(2rem,9vw,3.6rem)}
+.excl{letter-spacing:.25em;font-size:.72rem;color:var(--silver);font-weight:700}
+.env{position:relative;width:min(78vw,320px);aspect-ratio:1.5;margin:18px 0 6px;cursor:pointer;animation:fl 4s ease-in-out infinite;perspective:900px}
+.env.open{animation:none}
+.env .back,.env .front{position:absolute;inset:0;border-radius:6px}
+.env .back{background:#c97a8e}
+.card0{position:absolute;left:7%;right:7%;bottom:6%;top:8%;background:var(--blush);color:var(--wine);border-radius:4px;display:grid;place-items:center;font-size:1.7rem;transition:transform 1.1s .5s;box-shadow:0 0 0 6px #fff3 inset;z-index:2}
+.env.open .card0{transform:translateY(-62%)}
+.env .front{background:linear-gradient(135deg,transparent 50%,#e8a0b2 50%) 0 0/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#e8a0b2 50%) 100% 0/50% 100% no-repeat,linear-gradient(to top,#d98ca0 55%,transparent 55%);z-index:3}
+.flap{position:absolute;left:0;right:0;top:0;height:55%;background:#f1b4c3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:4;border-radius:6px 6px 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:45%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(#e9eaee,#9da1ad);z-index:5;display:grid;place-items:center;color:var(--wine);font-size:.9rem;transition:opacity .3s}
+.env.open .seal{opacity:0}
+
+/* s2 */
+#s2{background:radial-gradient(circle at 80% 0,#fff 0,transparent 40%),var(--blush)}
+#s2 h1{font-size:clamp(2rem,min(10vw,7.5vh),4.6rem);max-width:12ch;color:var(--wine);position:relative;z-index:3}
+#s2 p{max-width:30ch;margin:10px auto 16px;position:relative;z-index:3}
+.disco{position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfc3cc 40%,#6e7380);animation:spin 16s linear infinite;z-index:1;box-shadow:0 0 40px #fff}
+.disco::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,#0002 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,#0002 0 8px,transparent 8px 16px)}
+@keyframes spin{to{filter:hue-rotate(40deg) brightness(1.2)}}
+.cass{position:absolute;left:-18px;bottom:130px;width:120px;height:76px;background:var(--wine);border:3px solid var(--bur);border-radius:8px;transform:rotate(-14deg);z-index:1;animation:fl 5s infinite}
+.cass::before{content:"LS · MIX";position:absolute;left:8px;right:8px;top:6px;height:22px;background:var(--cream);border-radius:3px;font:700 .8rem 'Caveat';text-align:center;color:var(--wine)}
+.cass::after{content:"";position:absolute;left:22px;right:22px;bottom:8px;height:24px;border-radius:99px;background:radial-gradient(circle at 20% 50%,var(--cream) 8px,transparent 9px),radial-gradient(circle at 80% 50%,var(--cream) 8px,transparent 9px),var(--bur)}
+.strip{width:100%;overflow:hidden;margin-top:18px;background:var(--pink);padding:16px 0;transform:rotate(-2deg);position:relative;z-index:3;box-shadow:0 10px 30px #7a1a3344}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:8px;background:radial-gradient(circle,var(--cream) 3px,transparent 4px) 0 0/16px 8px}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.track{display:flex;gap:10px;width:max-content;animation:roll 26s linear infinite;padding:10px 0}
+.track img{height:clamp(96px,16vh,300px);width:auto;border:5px solid var(--cream);border-radius:2px;cursor:pointer;filter:sepia(.2) contrast(1.05)}
+.track img.big{height:clamp(120px,20vh,380px)}
+@keyframes roll{to{transform:translateX(-50%)}}
+.marq{position:absolute;bottom:0;left:0;right:0;background:var(--wine);color:var(--cream);white-space:nowrap;overflow:hidden;padding:6px 0;font-weight:700;letter-spacing:.2em;font-size:.75rem;z-index:4}
+.marq span{display:inline-block;animation:roll 22s linear infinite}
+
+/* s3 */
+#s3{background:var(--cream);justify-content:flex-start;gap:12px}
+#s3 h2,#s4 h2{font-size:clamp(1.6rem,6.5vw,3rem);color:var(--wine);max-width:20ch}
+.board{position:relative;width:100%;max-width:900px;flex:1 1 0;min-height:0;margin:4px 0 6px;touch-action:none;container-type:size}#n3,#n4{flex:none}
+.ph{position:absolute;background:#fff;padding:8px 8px 52px;box-shadow:0 12px 30px #4a0b1f44;touch-action:none;user-select:none;transition:box-shadow .3s,scale .3s}
+.ph:hover{scale:1.05;z-index:9!important;box-shadow:0 20px 44px #4a0b1f66}
+.ph img{width:100%;display:block;pointer-events:none;filter:contrast(1.04) saturate(.95)}
+.ph p{position:absolute;left:10px;right:10px;bottom:8px;font:700 .9rem/1.05 'Caveat';color:var(--wine)}
+.ph::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;margin-left:-35px;background:#e48fa688;transform:rotate(-3deg)}
+.ph{width:min(42cqw,calc(46cqh - 48px))}
+.ph:nth-child(1){left:2%;top:0;rotate:-4deg}
+.ph:nth-child(2){right:2%;top:8%;rotate:3deg}
+.ph:nth-child(3){left:29%;bottom:0;rotate:-2deg}
+.note{position:absolute;font:700 1.3rem 'Caveat';color:var(--pink);z-index:1}
+.hint{font:700 1.2rem 'Caveat';color:var(--wine);opacity:.7}
+
+/* s4 */
+#s4{background:var(--blush);gap:14px}
+.cards{display:grid;gap:12px;width:100%;max-width:560px;grid-template-columns:1fr 1fr;margin:6px 0}.cards .tile:last-child{grid-column:1/-1}
+.tile{padding:20px 10px;border-radius:6px;background:var(--cream);color:var(--wine);border:2px dashed var(--pink);font:400 1.15rem 'Abril Fatface';box-shadow:0 6px 16px #4a0b1f22;transition:.3s;position:relative}
+.tile:nth-child(odd){rotate:-1.5deg}.tile:nth-child(even){rotate:1.5deg}.tile:hover{box-shadow:0 0 24px var(--pink)}.tile.read{background:var(--wine);color:var(--cream)}.tile.read::after{content:"♥";position:absolute;top:2px;right:8px;font-size:.8rem;color:var(--pink)}
+#cm{position:fixed;inset:0;z-index:92;background:#4a0b1fd9;display:none;align-items:center;justify-content:center;padding:20px}#cm.on{display:flex}#cm .card{width:min(86vw,340px);height:280px;rotate:0deg}#cm .card .b{font-size:1.1rem}#cm p{position:absolute;bottom:7%;color:var(--blush);font-size:1.3rem}
+.card{height:190px;perspective:900px;background:none;position:relative}
+.card .in{position:absolute;inset:0;transition:transform .8s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 22px #4a0b1f2e}
+.card .f{background:var(--cream);color:var(--wine);border:2px dashed var(--pink)}
+.card .f b{font:400 1.7rem 'Abril Fatface'}
+.card .f i{font:700 1.15rem 'Caveat';opacity:.7;font-style:normal}
+.card .b{background:var(--wine);color:var(--cream);transform:rotateY(180deg);font-size:1rem}
+.card .b b{font:2rem 'Pinyon Script';color:var(--pink);font-weight:400}
+.card:nth-child(odd){rotate:-1.5deg}.card:nth-child(even){rotate:1.5deg}
+
+/* s5 */
+#s5{background:radial-gradient(circle at 50% 45%,#8e2744 0,#4a0b1f 45%,#1e0410 100%);color:var(--cream);gap:18px}
+#s5 h2{font-size:clamp(2rem,9vw,4rem);max-width:14ch}
+#cd{font:7rem/1 'Abril Fatface';color:var(--pink);height:7rem;text-shadow:0 0 40px var(--pink)}
+.pop{animation:pop .9s}
+@keyframes pop{from{transform:scale(2);opacity:0}}
+#q1{display:none}#sealed{display:none;cursor:pointer;text-align:center}
+#sealed .e{width:200px;height:134px;margin:0 auto;background:#f2b3c2;border-radius:6px;position:relative;animation:fl 3s infinite;box-shadow:0 0 50px #e48fa688}
+#sealed .e::before{content:"";position:absolute;inset:0;background:#e49aad;clip-path:polygon(0 0,100% 0,50% 62%);border-radius:6px}
+#sealed .e::after{content:"♥";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-30px;line-height:38px;border-radius:50%;background:radial-gradient(#eee,#9da1ad);color:var(--wine)}
+#sealed p{margin-top:16px;font-family:'Caveat';font-size:1.4rem}
+#s6,#s7{overflow-y:auto}
+
+/* s6 */
+#s6{background:linear-gradient(var(--blush),#fff0f1);color:var(--bur)}
+.petal{position:absolute;top:-30px;width:14px;height:20px;background:var(--dust);border-radius:80% 0 80% 0;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+.invite{position:relative;z-index:3;background:var(--cream);border:2px solid var(--wine);outline:8px solid var(--cream);box-shadow:0 0 0 10px var(--dust),0 24px 60px #7a1a3355;border-radius:4px;padding:24px 18px;max-width:560px;width:100%;margin:8px 0}
+.invite .script{font-size:1.8rem;color:var(--pink)}
+.invite h2{font-size:clamp(1.25rem,5.4vw,2.2rem);margin:8px 0 12px;color:var(--wine)}
+.invite p{max-width:40ch;margin:0 auto;opacity:.85;font-size:.92rem}
+.ans{display:flex;flex-direction:column;gap:12px;margin-top:18px}.ans .btn{padding:14px 16px}
+.ans .btn{width:100%}
+
+/* s7 */
+#s7{background:radial-gradient(circle,#fff 0,var(--blush) 70%);gap:14px}
+#s7 h1{font-size:clamp(3rem,16vw,7rem);color:var(--wine);text-shadow:4px 4px 0 var(--pink)}
+.keep{background:var(--wine);color:var(--cream);padding:26px 20px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 18px 40px #4a0b1f55;max-width:340px;width:100%;border:3px double var(--pink);position:relative;z-index:3}
+.keep b{font:2.1rem 'Abril Fatface';display:block}.keep .script{font-size:2.4rem;color:var(--pink)}
+.keep small{letter-spacing:.2em;font-size:.65rem;color:var(--silver);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:3}
+#cv{position:fixed;inset:0;z-index:70;pointer-events:none}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:95;background:#1e0410ee;display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:88svh;border:8px solid var(--cream);box-shadow:0 0 60px #e48fa655;animation:pop .4s}
+@media(min-width:760px){
+ section{padding:70px 40px 30px}
+ .disco{width:240px;height:240px;right:6vw;top:-40px}
+ .cass{left:6vw;bottom:170px;width:170px;height:108px}
+ .ph{width:min(26cqw,calc(70cqh - 40px))}.ph:nth-child(1){left:8%;top:6%}.ph:nth-child(2){left:37%;right:auto;top:10%}.ph:nth-child(3){left:auto;right:8%;bottom:auto;top:0}
+ .ans{flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lock">
+<div id="bar"></div><div id="cur"></div><div id="toast"></div>
+<div id="ui"><button class="chip" id="top" aria-label="Back to top">↑</button></div>
+<canvas id="cv"></canvas>
+<div id="cm"></div>
+<div id="lb"><img alt="La Solasta"></div>
+
+<div id="intro">
+ <span class="star" style="top:12%;left:12%;font-size:1.6rem">✦</span><span class="star" style="top:20%;right:10%;font-size:1rem">✦</span><span class="star" style="bottom:14%;left:18%;font-size:1.2rem">✦</span><span class="star" style="bottom:22%;right:14%;font-size:1.8rem">✦</span>
+ <p class="script" style="font-size:2rem;color:var(--pink)">An Invitation for Someone Special</p>
+ <p style="max-width:30ch;opacity:.85">Some nights are meant to be remembered. And some people make every moment worth remembering.</p>
+ <div class="env" id="env" role="button" aria-label="Envelope"><div class="back"></div><div class="card0 script">La Solasta</div><div class="front"></div><div class="flap"></div><div class="seal">♥</div></div>
+ <p class="excl">EXCLUSIVELY FOR: LA SOLASTA</p>
+ <button class="btn" id="open">Open Your Invitation</button>
+</div>
+
+<main>
+<section id="s2" class="grain">
+ <div class="disco"></div><div class="cass"></div>
+ <span class="star" style="top:14%;left:10%;font-size:1.6rem">✦</span><span class="star" style="top:38%;right:8%;font-size:1.2rem">✧</span><span class="star" style="bottom:26%;left:42%;font-size:1.4rem">✦</span>
+ <p class="script" style="font-size:2rem;color:var(--pink);position:relative;z-index:3">the night is yours</p>
+ <h1>Tonight Has Your Name Written All Over It.</h1>
+ <p>Forget the ordinary. Tonight, the spotlight belongs to you, La Solasta.</p>
+ <button class="btn" id="go3">Let's Make This Night Special</button>
+ <div class="strip"><div class="track" id="trk"></div></div>
+ <div class="marq"><span>LA SOLASTA ✦ ONE NIGHT ONLY ✦ GUEST OF HONOR ✦ LA SOLASTA ✦ ONE NIGHT ONLY ✦ GUEST OF HONOR ✦ LA SOLASTA ✦ ONE NIGHT ONLY ✦ GUEST OF HONOR ✦ LA SOLASTA ✦ ONE NIGHT ONLY ✦ GUEST OF HONOR ✦ </span></div>
+</section>
+
+<section id="s3" class="grain">
+ <h2>Three Little Frames, One Very Special Person.</h2>
+ <p class="hint">drag them around · tap to enlarge</p>
+ <div class="board" id="board">
+  <div class="ph"><img src="img/booth.jpg" alt="Photobooth strip" loading="lazy"><p>Your smile deserves its own spotlight.</p></div>
+  <div class="ph"><img src="img/p1.jpg" alt="La Solasta" loading="lazy"><p>Some moments are simply too lovely to leave unframed.</p></div>
+  <div class="ph"><img src="img/p2.jpg" alt="La Solasta at a café" loading="lazy"><p>Perhaps my favorite view is simply you.</p></div>
+  <span class="note" style="right:4%;bottom:6%;rotate:8deg">( yes, you ) ♥</span>
+  <span class="star" style="left:6%;bottom:8%;font-size:1.6rem">✦</span><span class="star" style="right:8%;top:2%;font-size:1.3rem">✧</span>
+ </div>
+ <button class="btn" id="n3">Show Me More</button>
+</section>
+
+<section id="s4" class="grain">
+ <h2>Things I Find Lovely About You.</h2>
+ <p class="hint">tap a note to read it</p>
+ <div class="cards" id="cards"></div>
+ <button class="btn" id="n4">Okay, One More Thing...</button>
+</section>
+
+<section id="s5">
+ <span class="star" style="top:18%;left:12%">✦</span><span class="star" style="bottom:20%;right:12%">✦</span>
+ <h2>Okay, Enough About The Aesthetics...</h2>
+ <p>There's actually something I've been wanting to ask you.</p>
+ <div id="cd"></div>
+ <button class="btn" id="q1">Wait, What Is It?</button>
+ <div id="sealed" role="button" tabindex="0"><div class="e"></div><p>Tap the envelope</p></div>
+</section>
+
+<section id="s6" class="grain">
+ <p class="script" style="font-size:2.4rem;color:var(--wine);position:relative;z-index:3">One Last Thing, La Solasta...</p>
+ <div class="invite">
+  <span class="script">♥</span>
+  <h2>Okay, so here's my pitch: I'm already your biggest fan, so how would you feel about making it official and being my girlfriend?</h2>
+  <p>No grand promises of perfection. Just good company, terrible jokes, way too many photos of you, and seeing where this goes.</p>
+  <div class="ans"><button class="btn yes">Obviously, Yes!</button><button class="btn yes">Fine, Let's Make It Official!</button></div>
+ </div>
+</section>
+
+<section id="s7" class="grain">
+ <h1>IT'S A YES! ♡</h1>
+ <p class="script" style="font-size:2rem">Well, look at us. A new little chapter begins.</p>
+ <p style="max-width:36ch">Here's to more laughter, more photographs, spontaneous adventures, silly conversations, and all the little moments we'll get to call ours.</p>
+ <div class="keep"><small>OFFICIALLY US</small><span class="script">La Solasta ♡</span><small>THE BEGINNING OF SOMETHING BEAUTIFUL</small></div>
+ <div class="row"><button class="btn" id="save">Keep This Little Memory</button><button class="btn alt" id="again">Replay Our Little Story</button></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const IMG=['img/booth.jpg','img/p1.jpg','img/p2.jpg'];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+const surprises=['Psst. You look lovely tonight.','Plot twist: this one is for you.','You found a secret star ✦','Good taste, clicking the shiny things.','Keep going, it gets better.','Made with a slightly nervous heart.'];
+document.addEventListener('click',e=>{const s=e.target.closest('.star');if(s){toast(surprises[Math.random()*surprises.length|0])}});
+
+/* cursor + sparkle trail */
+const cur=$('#cur');let lt=0;
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+ if(e.pointerType==='mouse'&&Date.now()-lt>60){lt=Date.now();const s=document.createElement('span');s.className='sp';s.textContent=Math.random()>.5?'✦':'♥';s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:${8+Math.random()*10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),800)}
+ const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);$$('.star').forEach((s,i)=>s.style.translate=`${x*(10+i%4*8)}px ${y*(10+i%4*8)}px`);
+ $$('.disco,.cass').forEach(s=>s.style.translate=`${x*-24}px ${y*-24}px`)});
+
+/* film strip */
+const trk=$('#trk');trk.innerHTML=[0,1,2,0,1,2,0,1,2,0,1,2].map((i,k)=>`<img src="${IMG[i]}" alt="La Solasta" class="${i==0?'big':''}">`).join('');
+$$('#trk img').forEach(i=>i.onclick=()=>lb(i.src));
+function lb(src){$('#lb img').src=src;$('#lb').classList.add('on')}
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+
+/* intro */
+let opened=false;
+function openEnv(){if(opened)return;opened=true;$('#env').classList.add('open');glitter(innerWidth/2,innerHeight/2);
+ setTimeout(()=>{$('#intro').classList.add('gone');show(0)},2400)}
+$('#env').onclick=openEnv;$('#open').onclick=openEnv;
+
+/* cards */
+const C=[['Your Presence','You have a way of making ordinary moments feel a little more extraordinary.','✎ noted'],['Your Smile','Somehow, it always manages to make the day feel lighter.','☼ always'],['Your Little Ways',"It's the smallest things about you that make you so wonderfully you.",'✿ the details'],['The Feeling','I cannot quite explain it, but there is something about you that I would love to keep discovering.','✧ unexplained'],['The Possibility','I think there could be something beautiful waiting for us, and I would genuinely love to find out.','♥ maybe']];
+$('#cards').innerHTML=C.map((c,i)=>`<button class="tile" data-i="${i}">${c[0]}</button>`).join('');
+$$('.tile').forEach(t=>t.onclick=()=>{const c=C[t.dataset.i];$('#cm').innerHTML=`<button class="card"><div class="in"><div class="f"><b>${c[0]}</b><i>${c[2]}</i></div><div class="b"><b>${c[0]}</b>${c[1]}</div></div></button><p class="hand">tap anywhere to close</p>`;$('#cm').classList.add('on');t.classList.add('read');setTimeout(()=>{$('#cm .card').classList.add('flip');glitter(innerWidth/2,innerHeight/2,14)},250)});$('#cm').onclick=()=>$('#cm').classList.remove('on');
+
+/* draggable photos */
+$$('.ph').forEach((p,i)=>{let sx,sy,ox,oy,moved,drag=false;p.style.zIndex=i+1;
+ p.onpointerdown=e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;ox=p.offsetLeft;oy=p.offsetTop;p.setPointerCapture(e.pointerId);p.style.zIndex=20;p.style.right='auto';p.style.bottom='auto'};
+ p.onpointermove=e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;p.style.left=ox+dx+'px';p.style.top=oy+dy+'px'};
+ p.onpointerup=()=>{drag=false;if(!moved)lb(p.querySelector('img').src);else p.style.zIndex=10}});
+
+/* section 5 */
+let cdDone=false;const SC=['s2','s3','s4','s5','s6','s7'];let scn=-1;
+function show(i){if(scn>=0)$('#'+SC[scn]).classList.remove('on');scn=i;$('#'+SC[i]).classList.add('on');$('#bar').style.width=((i+1)/SC.length*100)+'%';$('#top').classList.toggle('on',i>0&&i<4);if(i==3&&!cdDone)startCd()}
+function startCd(){cdDone=true;let n=3;const cd=$('#cd');(function t(){if(n>0){cd.textContent=n;cd.classList.remove('pop');void cd.offsetWidth;cd.classList.add('pop');n--;setTimeout(t,900)}else{cd.textContent='♥';$('#q1').style.display='inline-block'}})()}
+
+$('#q1').onclick=()=>{$('#q1').style.display='none';$('#cd').style.display='none';$('#sealed').style.display='block'};
+function reveal(){glitter(innerWidth/2,innerHeight/2,40);petals();show(4)}
+$('#sealed').onclick=reveal;$('#sealed').onkeydown=e=>{if(e.key==='Enter')reveal()};
+function petals(){if($('.petal'))return;for(let i=0;i<16;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*10}s;scale:${.6+Math.random()}`;$('#s6').appendChild(p)}}
+
+/* yes */
+let sent=false;
+$$('.yes').forEach(b=>b.onclick=()=>{show(5);[0,300,700].forEach(t=>setTimeout(()=>confetti(),t));
+ if(!sent){sent=true;fetch('/api/yes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:b.textContent})}).catch(()=>{})}});
+
+/* confetti + glitter */
+const cv=$('#cv'),cx=cv.getContext('2d');let P=[],run=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function add(x,y,n,spd,chars){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*spd+2;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd/3,r:Math.random()*6,c:chars[Math.random()*chars.length|0],col:['#e48fa6','#c5c8d0','#7a1a33','#f8dfe3','#fff'][Math.random()*5|0],l:90+Math.random()*60,s:8+Math.random()*14})}if(!run){run=true;loop()}}
+const glitter=(x,y,n=30)=>add(x,y,n,7,['✦','·','✧']);
+const confetti=()=>{add(innerWidth/2,innerHeight*.45,70,16,['✦','♥','▪','✧','♥'])};
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;p.r+=.1;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.col;cx.font=p.s+'px serif';cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillText(p.c,0,0);cx.restore()});if(P.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* nav bits */
+$('#go3').onclick=()=>show(1);$('#n3').onclick=()=>show(2);$('#n4').onclick=()=>show(3);
+
+$('#top').onclick=()=>show(Math.max(0,scn-1));
+
+
+/* keepsake image */
+$('#save').onclick=async()=>{const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ try{const L=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s}),[a,b,d]=await Promise.all(IMG.map(L));
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f8dfe3');g.addColorStop(1,'#e9a9b8');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#4a0b1f';x.textAlign='center';x.font='30px sans-serif';x.fillText('O F F I C I A L L Y   U S',W/2,110);
+ x.font='130px "Pinyon Script",cursive';x.fillStyle='#7a1a33';x.fillText('La Solasta ♡',W/2,250);
+ const fr=(im,px,py,w,r)=>{const h=w*im.height/im.width;x.save();x.translate(px+w/2,py+h/2);x.rotate(r);x.fillStyle='#fff';x.shadowColor='#0005';x.shadowBlur=30;x.fillRect(-w/2-14,-h/2-14,w+28,h+28);x.shadowBlur=0;x.drawImage(im,-w/2,-h/2,w,h);x.restore()};
+ fr(a,90,340,470,-.05);fr(b,560,380,420,.05);fr(d,300,820,420,-.02);
+ x.fillStyle='#4a0b1f';x.font='32px sans-serif';x.fillText('THE BEGINNING OF SOMETHING BEAUTIFUL',W/2,1400);
+ x.font='42px "Pinyon Script",cursive';x.fillText('A new little chapter begins.',W/2,1450);
+ const l=document.createElement('a');l.download='la-solasta-officially-us.png';l.href=c.toDataURL('image/png');l.click();toast('Saved. Keep it somewhere safe ♡')}catch(e){toast('Could not save here. Try the deployed site.')}};
+
+$('#again').onclick=()=>{location.reload()};
+</script>
+</body>
+</html>
