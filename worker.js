@@ -21,8 +21,8 @@ export default {
     }
 
     const allowed = [
-      "Obviously, Yes!",
-      "Fine, Let's Make It Official!"
+      "Yes, Obviously!",
+      "Iya Deh, Daripada Lu Nangis"
     ];
 
     if (!allowed.includes(choice)) {
